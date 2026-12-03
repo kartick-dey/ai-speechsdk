@@ -1,5 +1,8 @@
 import os
 import azure.cognitiveservices.speech as speechsdk
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # This example requires environment variables named "FOUNDRY_KEY" and "ENDPOINT"
 speech_config = speechsdk.SpeechConfig(subscription=os.environ.get('FOUNDRY_KEY'), endpoint=os.environ.get('ENDPOINT'))

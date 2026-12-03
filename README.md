@@ -26,6 +26,7 @@ python3 -m venv venv
 source venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
 On Windows, activate the virtual environment with:
@@ -36,21 +37,8 @@ venv\Scripts\activate
 
 ## Configure Azure credentials
 
-Create a `.env` file in the repository root for speech-to-text:
-
-```dotenv
-ENDPOINT_URL=https://<your-resource>.cognitiveservices.azure.com/
-SPEECH_KEY=<your-speech-resource-key>
-```
-
-Set the following environment variables for text-to-speech:
-
-```dotenv
-ENDPOINT=https://<your-resource>.cognitiveservices.azure.com/
-FOUNDRY_KEY=<your-speech-resource-key>
-```
-
-You can put all variables in the same `.env` file:
+Edit the copied `.env` file and replace the placeholders with your Azure
+resource endpoint and key. Both scripts load `.env` automatically:
 
 ```dotenv
 ENDPOINT_URL=https://<your-resource>.cognitiveservices.azure.com/
@@ -62,7 +50,7 @@ FOUNDRY_KEY=<your-speech-resource-key>
 
 Both scripts use the Azure Speech SDK endpoint-based configuration. Use the
 endpoint and key from the Azure resource you intend to use. The `.env` file is
-ignored by Git; never commit API keys or other secrets.
+ignored by Git. Commit `.env.example`, but never commit `.env` or real API keys.
 
 ## Speech-to-text
 
